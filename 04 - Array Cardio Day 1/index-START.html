@@ -38,29 +38,66 @@
     
     // Array.prototype.filter()
     // 1. Filter the list of inventors for those who were born in the 1500's
-
+    function bornb4(arr){
+      return arr.filter((item)=> item.year>=1500 && item.year<1600)
+    }
+    // console.log(bornb4(inventors))
     // Array.prototype.map()
     // 2. Give us an array of the inventors first and last names
+    function namearr(arr){
+      return arr.map((item)=> item.first +" "+ item.last)
+    }
+    // console.log(namearr(inventors))
 
     // Array.prototype.sort()
     // 3. Sort the inventors by birthdate, oldest to youngest
-
+    function agesort(arr){
+      return arr.sort((a,b)=> a.year - b.passed)
+    }
+    // console.log(agesort(inventors));
     // Array.prototype.reduce()
     // 4. How many years did all the inventors live all together?
-
+    function totallived(arr){
+      return arr.reduce((sum,item)=> sum+(item.passed-item.year),0);
+    }
+    // console.log(totallived(inventors))
     // 5. Sort the inventors by years lived
 
+    function sortByAge(arr){
+      return arr.sort((a,b)=> (a.passed - a.year) - (b.passed - b.year))
+    }
+
+    // console.table(sortByAge(inventors))
     // 6. create a list of Boulevards in Paris that contain 'de' anywhere in the name
     // https://en.wikipedia.org/wiki/Category:Boulevards_in_Paris
 
-
+    //solution commented cause it was interfaring with the webpage
+    // const container = document.querySelector(".mw-category");
+    // const links = Array.from(container.querySelectorAll("a");
+    // const de = links.map(link=> link.textContent).filter(streetname=> streetname.includes("de"))
+    
+    
     // 7. sort Exercise
     // Sort the people alphabetically by last name
+    const sortedPeople = [...people].map(item=> item.replace(", "," ")).sort((a,b)=>{
+      const lastNameA = a.trim().split(" ").pop();
+      const lastNameB = b.trim().split(" ").pop();
+      return lastNameA.localeCompare(lastNameB)
+    })
+    // console.log(sortedPeople)
+    
 
     // 8. Reduce Exercise
     // Sum up the instances of each of these
     const data = ['car', 'car', 'truck', 'truck', 'bike', 'walk', 'car', 'van', 'bike', 'walk', 'car', 'van', 'car', 'truck' ];
-
+    const dataReduced = data.reduce((total,veh)=>{
+      if (total[veh]){
+        total[veh]+=1;
+      } else{
+        total[veh] = 1;
+      } return total;
+    },{})
+    // console.log(dataReduced)
   </script>
 </body>
 </html>
